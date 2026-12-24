@@ -1,8 +1,14 @@
-# Paper Writing
+# PaperThread
 
-一套给 Codex 和 Claude Code 使用的学术论文写作技能，适合用中文讨论、用英文写作的研究者。它可以从提纲起草一节，审查论文主线，逐段润色英文，也可以结合 LaTeX 源码和编译后的 PDF 处理页数限制。
+*Rigorous arguments. Natural prose. Your voice.*
 
-**论证紧凑，叙述舒展。** 同一对象保持同一称呼，让读者一眼看懂每个术语、符号和代词指什么。同时保留研究动机、必要的解释和作者的表达习惯。
+An academic writing skill for Codex and Claude Code by [@ttwang-szu](https://github.com/ttwang-szu). PaperThread helps you carry an argument from the first outline through peer review while preserving your voice.
+
+[安装与更新](#install) · [四种写作模式](#modes) · [论文叙事指南](narrative/README.md) · [修订与审稿回复](#revise)
+
+**论证紧凑，叙述舒展。** 用 AI 改论文时，一句解释为什么要做下一个实验的话，很容易因为没有提供新数据而被删掉。读者看到了两组结果，却得自己猜出两者之间的联系。PaperThread 在改写前会先判断原句承担了哪一步论证，再决定哪些地方值得精简，哪些地方还需要多解释一句。
+
+PaperThread 适合用中文讨论、用英文写作的研究者。你可以从一份提纲开始，也可以带着已有的 LaTeX 稿件、实验记录或审稿意见，检查论文主线，核对证据，逐段润色，最后结合编译出的 PDF 调整篇幅。
 
 ## 先判断论文的主线
 
@@ -19,6 +25,8 @@
 如果压成 *Two consequences follow.*，读者知道下文有两条推论，却失去了一个重要提示：该把注意力放在证明的意义上。技能要求在删改前判断原句承担的作用。这种情况下，优先保留原句。
 
 更多实例见 [学术论文的叙述与论证](prose.md)，包括怎样补足句间推理、怎样让实验数据回答研究问题，以及怎样判断一段话是否真的重复。
+
+<a id="modes"></a>
 
 ## 开始使用
 
@@ -40,6 +48,8 @@
 
 回复 `2+3` 可组合修订与润色。同一次任务中补充材料或继续修改时沿用已选模式。选定模式后，“只分析”“不改文件”“只改第 3 节”等范围限制依然有效。
 
+<a id="revise"></a>
+
 ## 用 Revise 修订已有论文
 
 在同一个修订模式下，可以只检查一个问题，也可以把主线、结构、证据和审稿意见一起处理。下面的请求可以直接改成自己的文件名和章节。
@@ -54,20 +64,22 @@
 
 完整修订会联动这些检查。只有审稿意见或稿件片段时，技能会说明可核对到哪一步。没有提供原稿或实验记录的部分会标为待核实。
 
+<a id="install"></a>
+
 ## 安装与更新
 
-仓库名是 `writing-skill`，技能目录名是 `paper-writing`。以下命令适用于已配置 GitHub 访问权限的新环境。按使用的客户端选择安装位置。若已有同名技能或目录链接，请先检查它指向的源目录，避免重复安装。
+GitHub 仓库名为 `paperthread`。技能目录和调用名沿用 `paper-writing`，已有安装可以继续使用原来的命令。首次安装时，按客户端选择下面一条命令。若已有同名目录或目录链接，请先检查它指向的源目录，避免重复安装。
 
 **Codex**
 
 ```sh
-git clone https://github.com/ttwang-szu/writing-skill.git "$HOME/.agents/skills/paper-writing"
+git clone https://github.com/ttwang-szu/paperthread.git "$HOME/.agents/skills/paper-writing"
 ```
 
 **Claude Code**
 
 ```sh
-git clone https://github.com/ttwang-szu/writing-skill.git "$HOME/.claude/skills/paper-writing"
+git clone https://github.com/ttwang-szu/paperthread.git "$HOME/.claude/skills/paper-writing"
 ```
 
 若两个客户端需要共享同一份规则，可以只克隆一次，再把另一个客户端的技能目录链接到这份源码。例如在 Windows 上，先按上面的 Codex 命令安装，再用 PowerShell 创建目录联接。
@@ -81,7 +93,16 @@ New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Nul
 New-Item -ItemType Junction -Path $target -Target $source
 ```
 
-更新时在实际克隆目录运行 `git pull --ff-only`。如果使用目录联接，只需更新一份源码。安装路径与发现机制详见 [Codex 技能文档](https://developers.openai.com/codex/skills/) 和 [Claude Code 技能文档](https://code.claude.com/docs/en/skills)。
+**更新已有安装**
+
+在实际克隆目录运行 `git pull --ff-only`。如果使用目录联接，只需更新一份源码。若从本项目改名前的仓库地址克隆，先用 `git remote -v` 确认 `origin` 指向作者的原仓库，再执行以下命令。使用个人 fork 时请保留自己的 `origin`。
+
+```sh
+git remote set-url origin https://github.com/ttwang-szu/paperthread.git
+git pull --ff-only
+```
+
+安装路径与发现机制详见 [Codex 技能文档](https://developers.openai.com/codex/skills/) 和 [Claude Code 技能文档](https://code.claude.com/docs/en/skills)。
 
 ## 两个可独立运行的检查工具
 
@@ -121,4 +142,4 @@ python scripts/find_short_last_lines.py main.pdf --max-words 2 --max-ratio 0.3
 | [notation.md](notation.md) | 统一数学符号、公式排版和编号 |
 | [final_pass.md](final_pass.md) | 安排压页顺序，复核版面与可读性 |
 
-本仓库包含论文写作技能、图注和正文中的图表引用规则。绘图工作由独立的 `paper-figures` 技能处理。
+PaperThread 可以独立处理论文写作、图注和正文中的图表引用。绘图由单独的 `paper-figures` 技能处理，本仓库不包含该技能。
