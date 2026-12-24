@@ -1,0 +1,101 @@
+# Paper Writing
+
+一套给 Codex 和 Claude Code 使用的学术论文写作技能，适合用中文讨论、用英文写作的研究者。它可以从提纲起草一节，审查论文主线，逐段润色英文，也可以结合 LaTeX 源码和编译后的 PDF 处理页数限制。
+
+**论证紧凑，叙述舒展。** 同一对象保持同一称呼，让读者一眼看懂每个术语、符号和代词指什么。同时保留研究动机、必要的解释和作者的表达习惯。
+
+## 一个改稿例子
+
+假设一个命题的证明很简单，真正值得讨论的是两个容易被忽略的推论。作者在证明后写道
+
+> The proof matters less than what it implies, and two implications are easy to miss.
+
+如果压成 *Two consequences follow.*，读者知道下文有两条推论，却失去了一个重要提示：该把注意力放在证明的意义上。技能要求在删改前判断原句承担的作用。这种情况下，优先保留原句。
+
+更多实例见 [学术论文的叙述与论证](prose.md)，包括怎样补足句间推理、怎样让实验数据回答研究问题，以及怎样判断一段话是否真的重复。
+
+## 开始使用
+
+安装后，可以在 Codex 中输入 `$paper-writing`，或在 Claude Code 中输入 `/paper-writing`，然后说明稿件位置、要处理的范围和希望得到的结果。例如
+
+```text
+润色 Introduction 的前三段，保留我的论证顺序和作者语气。
+先给修改建议和英文改写，暂时不要改 TeX。
+```
+
+每次新调用都会先确认模式。已经指定“润色”时，第一层提供 **润色** 和 **其他模式**。选“其他模式”会展开全部四项。没有指定模式时，直接展示完整菜单。客户端支持交互选项时优先使用按钮，否则可回复编号或名称。
+
+| 模式 | 适用场景 | 示例请求 |
+| --- | --- | --- |
+| 1 · 起草 Draft | 把提纲、数据和研究问题组织成文 | 根据这两项发现起草摘要，解释它们如何引出系统设计。 |
+| 2 · 修订 Revise | 检查主线、贡献、章节分工和证据边界 | 通读全文，找出哪些段落过早引用后文，先分析结构。 |
+| 3 · 润色 Polish | 保留主线，改善英文、指代和段落衔接 | 读一下命题前后两段，补足从证明到实际意义的过渡。 |
+| 4 · 定稿 Finalize | 内容稳定后检查版面和页数 | 正文从 14 页减到 13 页，优先处理重复图表，保留关键解释。 |
+
+回复 `2+3` 可组合修订与润色。同一次任务中补充材料或继续修改时沿用已选模式。选定模式后，“只分析”“不改文件”“只改第 3 节”等范围限制依然有效。
+
+## 安装与更新
+
+仓库名是 `writing-skill`，技能目录名是 `paper-writing`。以下命令适用于已配置 GitHub 访问权限的新环境。按使用的客户端选择安装位置。若已有同名技能或目录链接，请先检查它指向的源目录，避免重复安装。
+
+**Codex**
+
+```sh
+git clone https://github.com/ttwang-szu/writing-skill.git "$HOME/.agents/skills/paper-writing"
+```
+
+**Claude Code**
+
+```sh
+git clone https://github.com/ttwang-szu/writing-skill.git "$HOME/.claude/skills/paper-writing"
+```
+
+若两个客户端需要共享同一份规则，可以只克隆一次，再把另一个客户端的技能目录链接到这份源码。例如在 Windows 上，先按上面的 Codex 命令安装，再用 PowerShell 创建目录联接。
+
+```powershell
+$source = Join-Path $HOME '.agents/skills/paper-writing'
+$target = Join-Path $HOME '.claude/skills/paper-writing'
+if (-not (Test-Path -LiteralPath (Join-Path $source 'SKILL.md'))) { throw "找不到技能源码" }
+if (Test-Path -LiteralPath $target) { throw "目标目录已存在，请先检查现有安装" }
+New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
+New-Item -ItemType Junction -Path $target -Target $source
+```
+
+更新时在实际克隆目录运行 `git pull --ff-only`。如果使用目录联接，只需更新一份源码。安装路径与发现机制详见 [Codex 技能文档](https://developers.openai.com/codex/skills/) 和 [Claude Code 技能文档](https://code.claude.com/docs/en/skills)。
+
+## 两个可独立运行的检查工具
+
+在仓库根目录执行以下命令，把示例文件名换成自己的路径。脚本只输出候选问题，不改动手稿。
+
+### 检查 LaTeX 中的指代与缩写
+
+```sh
+python scripts/lint_reference.py main.tex sections/intro.tex sections/method.tex
+```
+
+仅需 Python 3 标准库。按论文顺序列出文件，脚本不会自动展开 `\input`。报告包含缩写先用后定义、可能指向不清的代词等线索。判断时要结合上下文，尤其注意同一对象是否被换了称呼。
+
+### 检查 PDF 中的段末短行
+
+```sh
+python -m pip install PyMuPDF
+python scripts/find_short_last_lines.py main.pdf --max-words 2 --max-ratio 0.3
+```
+
+脚本根据最后一行的词数、相对栏宽和上一行的长度筛选候选位置，输出页码与邻近文字。表格、算法和参考文献可能误报。为收回一行而删掉关键限定或论证过渡时，应保留原句，另找节省空间的办法。
+
+## 规则索引
+
+| 文件 | 适合在什么情况下阅读 |
+| --- | --- |
+| [SKILL.md](SKILL.md) | 查看调用方式、模式选择和整体工作流程 |
+| [prose.md](prose.md) | 判断如何推进论证、保留作者语气和调整叙述节奏 |
+| [narrative.md](narrative.md) | 从研究问题组织摘要和全文主线 |
+| [emphasis.md](emphasis.md) | 权衡主要贡献、证据和局限的位置 |
+| [reference.md](reference.md) | 核对术语、缩写、代词和跨章节指代 |
+| [sentence.md](sentence.md) | 检查英文句式、用词与搭配 |
+| [style.md](style.md) | 把图表自然引入论述，判断段落分合 |
+| [notation.md](notation.md) | 统一数学符号、公式排版和编号 |
+| [final_pass.md](final_pass.md) | 安排压页顺序，复核版面与可读性 |
+
+本仓库包含论文写作技能、图注和正文中的图表引用规则。绘图工作由独立的 `paper-figures` 技能处理。
