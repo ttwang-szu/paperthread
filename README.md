@@ -2,7 +2,9 @@
 
 *Rigorous arguments. Natural prose. Your voice.*
 
-An academic writing skill for Codex and Claude Code by [@ttwang-szu](https://github.com/ttwang-szu). PaperThread helps you carry an argument from the first outline through peer review while preserving your voice.
+**[Taotao Wang](https://ttwang-szu.github.io/)** · Shenzhen University · [ttwang@szu.edu.cn](mailto:ttwang@szu.edu.cn) · [GitHub](https://github.com/ttwang-szu)
+
+PaperThread is an academic writing skill for Codex and Claude Code. It helps you carry an argument from the first outline through peer review while preserving your voice.
 
 [安装与更新](#install) · [四种写作模式](#modes) · [论文叙事指南](narrative/README.md) · [修订与审稿回复](#revise)
 
@@ -143,3 +145,9 @@ python scripts/find_short_last_lines.py main.pdf --max-words 2 --max-ratio 0.3
 | [final_pass.md](final_pass.md) | 安排压页顺序，复核版面与可读性 |
 
 PaperThread 可以独立处理论文写作、图注和正文中的图表引用。绘图由单独的 `paper-figures` 技能处理，本仓库不包含该技能。
+
+## 致谢与版权
+
+[句子与用词规范](sentence.md) 参考了 Soung Chang Liew 的 *Log of Comments on Writing*（2021），其中的例句经过改写。
+
+© 2026 Taotao Wang. 本声明仅适用于 PaperThread 的原创部分。
