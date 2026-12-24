@@ -1,882 +1,174 @@
-# Problem-Oriented Abstract Narrative Templates
+# Choosing a research narrative
 
-This note distills a general closed-loop frame for writing problem-oriented
-research-paper abstracts (Section 1), together with several narrative arcs that
-instantiate it for different kinds of contribution. Two arcs are developed in
-detail because they are frequent:
+Use this guide to identify the central contribution, select an argument that fits the evidence, and carry that argument across the paper. Start with Sections 1–2. Consult the relevant entries in Sections 3–6, then Sections 7–8 for mixed or unfamiliar cases. Use Sections 10–14 when drafting or reviewing. For sentence rhythm and local transitions, see [prose.md](prose.md).
 
-1. **Decision--Proxy--Alignment (DPA)** for papers that introduce a metric,
-   criterion, diagnostic, calibration rule, or decision framework.
-2. **Problem--Mechanism--Method (PMM)** for papers that introduce a new
-   algorithm, architecture, objective, or optimization method.
+## 1. General principles
 
-Section 5 adds further arcs for papers whose contribution is not a constructed
-artifact: attacks, measurements, explanations, theoretical bounds, systems,
-unifying views, benchmarks, corrections, and systematizations. Section 6
-explains how to derive a new arc when none of these fits.
+**Determine what the paper contributes before deciding how to narrate it.** A method can be the contribution, the means of obtaining a finding, or a consequence of a finding. Its role changes what the reader should encounter first and remember last.
 
-**The general loop is primary; the arcs are instances.** The list of arcs is
-not exhaustive, and a paper should never be forced into an arc whose slots it
-cannot fill honestly.
+The four families and eleven arcs below are writing aids. Their names need not appear in the manuscript. They have equal standing, overlap, and do not exhaust the possibilities.
 
-These names are writing aids rather than established terms from the literature.
-Their common principle is that a paper's contribution should appear as the
-necessary answer to a clearly diagnosed problem, rather than as the starting
-point of the abstract.
+### 1.1 Start with a question the reader can recognize
 
-## 1. General Principle
+Identify what matters to this audience and what remains uncertain. A useful opening may concern an unexpected fact, an unresolved theoretical question, a practical constraint, or a disagreement in prior evidence. Use only expectations, practices and gaps supported by the manuscript or its sources.
 
-A problem-oriented abstract should answer the following questions in order:
+### 1.2 Close the argument
 
-1. What real decision or capability matters?
-2. What prevents existing approaches from achieving it reliably?
-3. Why does that limitation arise?
-4. What does the paper introduce to address the limitation?
-5. Why should the proposed contribution work?
-6. What evidence shows that it works?
-7. What should a reader do differently as a result?
+Use these six questions to check the logic. They can share sentences, appear in a different order, or be answered by the same proof. They do not prescribe six sentences or six sections.
 
-The abstract should form a closed loop:
+| Role | Question |
+| --- | --- |
+| Stakes | What is the reader trying to understand, decide, or achieve? |
+| Gap | What is unknown, unreliable, unexplained, or in tension? |
+| Contribution | What can the reader now know, establish, or do? |
+| Justification | Why does the reasoning, design, or study support that claim? |
+| Evidence | What bears the weight of the claim, and under what conditions? |
+| Implication | How does the answer change our understanding or practice? |
 
-```text
-operational goal
-    -> diagnosed limitation
-    -> targeted contribution
-    -> theoretical or mechanistic justification
-    -> empirical evidence
-    -> operational implication
-```
+A proof can supply both justification and evidence. A survey can justify its conclusion through explicit coverage and comparison criteria. A sharper statement of what remains unknown can close a theoretical paper. Never invent a deployment, a prior belief, or a practical recommendation to fill a role.
 
-The contribution is therefore not the narrative starting point. It is the
-answer derived from the problem diagnosis.
+### 1.3 Preserve the contribution hierarchy
 
-This loop is general. Its six slots are abstract roles, and their concrete
-content depends on what kind of contribution the paper makes:
+Distinguish the question that organizes the paper from the steps needed to answer it. Several findings may be equally central if together they answer one question. Preserve distinct assumptions, evidence, and scope for each.
 
-| Slot | General role | Examples of what fills it |
-|---|---|---|
-| Operational goal | What the reader cares about | A decision, a capability, a security property, a design practice, an understanding, an achievable trade-off |
-| Diagnosed limitation | Where expectation and reality diverge | A misaligned proxy, a bottleneck, a broken trust assumption, an untested belief, an unexplained phenomenon, an unknown limit |
-| Targeted contribution | What the paper delivers | A metric, a method, an attack, a measurement, a mechanism, a bound, a system, a lens, a benchmark, a correction, a taxonomy |
-| Justification | Why the contribution is valid | A theorem, a mechanistic argument, a root-cause analysis, a methodology check, controlled interventions, a proof |
-| Empirical evidence | What shows it holds | Benchmarks, real-world exploits, large-scale data, verified predictions, constructions meeting a bound |
-| Operational implication | What the reader should now do differently | A decision rule, a design lesson, a mitigation, a revised practice, an evaluation protocol, a research agenda |
+## 2. Identify the central contribution
 
-A narrative arc is a recurring way of filling these slots. Choose the arc after
-identifying the contribution type and the gap, not before.
+### 2.1 Write the takeaway before naming the arc
 
----
+Try completing “After reading this paper, the reader can now …” in the author's vocabulary. Identify the strongest evidence for the completion. Check the author's stated intent against the abstract, introduction, main results, and conclusion. Flag material disagreement rather than silently substituting a new thesis.
 
-## 2. Decision--Proxy--Alignment Arc
+### 2.2 Test the role of the method
 
-### 2.1 When to use it
+Mentally remove the proposed design from the list of contributions while keeping the study and its evidence available. Would a specific, independently valuable result still stand?
 
-Use the **Decision--Proxy--Alignment** arc when the paper argues that existing
-decisions are based on a proxy that is not aligned with the quantity that truly
-governs the outcome.
+- If a new capability disappears and the remaining observations mainly explain why it was needed, consider a design-led argument.
+- If the measurements or proof still establish an independently valuable finding, consider leading with it. A tool used to obtain the evidence may belong in the study design. A solution derived from the evidence may belong later.
+- If both survive as substantial contributions, use Section 7. This test informs judgment. It does not demote a genuinely new instrument simply because a study also used it.
 
-It is especially suitable for papers proposing:
+### 2.3 Distinguish a finding from motivation
 
-- a new metric or estimand;
-- a diagnostic or certificate;
-- a calibration rule;
-- a decision criterion or boundary;
-- a framework that determines when an existing method is reliable;
-- a conditional policy rather than a universally superior algorithm.
+“Prior work faces a trade-off” may only motivate the design. “We establish when the trade-off is unavoidable” carries a new claim that needs evidence of its own. Conversely, a striking observation with no independent support cannot be promoted to a finding for rhetorical effect.
 
-### 2.2 Three macro stages
+### 2.4 Choose by the question the evidence answers
 
-#### Decision
+| Family | What has changed for the reader? | Candidate arcs |
+| --- | --- | --- |
+| I. Discovery | A fact or failure changes what we thought held. | 3.1 assumption, 3.2 belief |
+| II. Explanation & Characterization | We understand why a phenomenon occurs or where a boundary lies. | 4.1 mechanism, 4.2 limit |
+| III. Design & Construction | We can solve, decide, build, or measure something in a new way. | 5.1 method, 5.2 criterion, 5.3 system, 5.4 instrument |
+| IV. Synthesis & Reassessment | A body of prior knowledge acquires a new structure or a claim needs revision. | 6.1 unification, 6.2 correction, 6.3 map |
 
-State the concrete operational decision and its true target:
+If two readings fit, compare the headline and required evidence under each. Prefer the reading that preserves the author's central claim with the fewest unsupported premises. An artifact's name, the number of experiments, or the length of a template carries no priority.
 
-> What must be selected, calibrated, ranked, or controlled?
+## 3. Discovery
 
-#### Proxy
+### 3.1 Assumption–Violation–Consequence
 
-Identify what conventional methods use as a surrogate:
+Use when a property depends on an assumption that can fail. Trace the promised property, the assumption, the conditions that violate it, and the resulting impact. State the threat model or operating conditions. Separate a logical counterexample from measured prevalence. A mitigation may follow when justified.
 
-> What does the proxy actually measure, and what target does it fail to
-> represent?
+### 3.2 Belief–Measurement–Revision
 
-#### Alignment
+Use when a measurement changes an empirical understanding. Identify the expectation or open empirical question, the population sampled, the decisive comparison and the revised conclusion. Explain measurement validity and representativeness. If the real target is a particular earlier study's inference, compare 6.2.
 
-Introduce a construct that reconnects the observable quantity to the true
-decision target:
+## 4. Explanation & Characterization
 
-> How does the proposed metric, framework, or criterion restore alignment, and
-> what decision does it enable?
+### 4.1 Puzzle–Hypothesis–Explanation
 
-### 2.3 Expanded narrative
+Use when the main result explains an observation. State what existing accounts leave open, the competing explanations, and what distinguishes them. Interventions, derivations, or a verified prediction can support the mechanism. If evidence is only correlational, distinguish the observation from the proposed explanation.
 
-```text
-Decision target
-    -> Conventional proxy
-    -> Proxy--target mismatch
-    -> Concrete decision failure
-    -> Target-aligned construct
-    -> Theoretical relationship
-    -> Empirical validation
-    -> Decision payoff or rule
-```
+### 4.2 Question–Barrier–Characterization
 
-### 2.4 Sentence-level template
+Use when the contribution is a bound, an impossibility, or a characterization. Specify the model and the desired properties, identify the obstruction and state precisely what follows. Distinguish necessary from sufficient conditions. Claim tightness only with matching evidence. A partial bound can be an important result without a construction or an experiment.
 
-#### Sentence 1: Operational decision
+## 5. Design & Construction
 
-> **[Desired outcome]** in **[system]** depends on **[governing mechanism]**, so
-> **[decision variable]** must be chosen under **[budget, risk, or resource
-> constraint]**.
+### 5.1 Problem–Mechanism–Method (PMM)
 
-Alternative:
+Use when a proposed operation addresses a specific cause of failure. Connect the task and constraints to the bottleneck, explain its origin, and derive the design choice. State what supports the mechanism and what supports performance. An overall gain alone may not identify its cause.
 
-> In **[setting]**, a learner or operator must **[make a concrete decision]**
-> under **[constraint]**.
+### 5.2 Decision–Proxy–Alignment (DPA)
 
-#### Sentence 2: Conventional proxy
+Use when a decision depends on a target but practice relies on a surrogate. Show where their divergence changes a choice. Connect the new criterion to the target and explain when the choice changes or stays the same. If there is no actual decision or surrogate, look elsewhere. Use 5.1 if the main novelty lies in how a method works once the target is fixed.
 
-> Conventional **[selection/calibration/evaluation]** relies on **[proxy]**,
-> which measures **[what the proxy captures]** rather than **[the target that
-> governs the decision]**.
+### 5.3 Tension–Insight–Realization
 
-Alternative:
+Use when a system reconciles requirements that tend to conflict. Establish what prior systems sacrifice, explain the insight that changes the trade-off, and connect it to the implementation. Evaluate both sides under comparable conditions and state remaining costs. A systems paper centered on a single causal bottleneck may fit 5.1 better.
 
-> A common approach uses **[proxy]** to choose **[decision]**, implicitly
-> treating **[proxy quantity]** as a surrogate for **[true target]**.
+### 5.4 Claim–Blindspot–Instrument
 
-#### Sentence 3: Decision failure
+Use when the reusable contribution is a way to measure a capability that current evaluation misses. Establish the blind spot, explain the design of the instrument and show what supports its validity. Give an example of a distinction it reveals. If the result of using the instrument is the main advance, consider 3.2 with the instrument as support.
 
-> We challenge this assumption, showing that **[mismatch mechanism]** can make
-> **[apparently accurate proxy]** produce **[wrong decision]**.
+## 6. Synthesis & Reassessment
 
-Stronger theoretical form:
+### 6.1 Fragmentation–Lens–Unification
 
-> We prove that **[proxy]** can **[reverse rankings / violate a risk budget /
-> select an inferior set / miscalibrate a control variable]**, while
-> characterizing the regime in which it remains reliable.
+Use when a new view relates previously separate results. Map each case to the common structure, identify the assumptions needed for the mapping, and show what the view explains, derives, or predicts. A shared vocabulary alone does not establish equivalence.
 
-#### Sentence 4: Target-aligned construct
+### 6.2 Claim–Re-examination–Correction
 
-> To address this mismatch, we introduce **[new metric/framework/criterion]**,
-> which **[operational definition]** and thereby aligns **[observable quantity]**
-> with **[true decision target]**.
+Use when revisiting a specific conclusion. Reconstruct its scope and evidence fairly. Explain the change to the analysis or controls, what persists, and what should be revised. Separate failure to reproduce from evidence of a particular flaw. Close with the best-supported statement, even when it is narrower than expected.
 
-Useful contrast:
+### 6.3 Landscape–Taxonomy–Gaps
 
-> Instead of **[what the old proxy measures]**, it **[what the new construct
-> measures]**---directly capturing **[target mechanism]**.
+Use when the contribution is a structured account of a field. Specify the corpus and inclusion criteria, justify the comparison axes, and show what the map reveals. State whether a gap concerns the literature examined or the field as a whole. A formal relationship that generates new deductions may point toward 6.1.
 
-#### Sentence 5: Theoretical relationship
+## 7. Hybrid narratives
 
-> Analytically, **[new construct]** **[determines/decomposes/bounds]**
-> **[target outcome]** under **[assumptions]**, yielding **[exact criterion,
-> guarantee, or decision boundary]**.
+### 7.1 Primary and supporting arcs
 
-Two-level form:
+Identify which question sets the title, opening, and final takeaway. Give the supporting arc enough space to explain its role and justify its claims. No fixed sentence limit applies. Calibrate the level of detail separately for the abstract, introduction, and body.
 
-> Under **[simple setting]**, **[exact result]**; under **[general setting]**,
-> **[distributional or boundary result]**, showing that **[implication]**.
+| Primary question | How the supporting contribution enters |
+| --- | --- |
+| Which assumption fails? | Root cause motivates a defense. |
+| Why does the phenomenon arise? | The mechanism suggests a method that exploits it. |
+| Which decisions go wrong? | A measurement reveals a proxy mismatch and motivates a criterion. |
+| What is achievable? | A system attains a bound under stated assumptions. |
+| What can we measure? | An instrument reveals a difference between systems. |
 
-#### Sentence 6: Controlled evidence
+### 7.2 Finding → Characterization → Implication
 
-> Across **[controlled settings]**, **[diagnostic or mechanism]** identifies
-> **[regimes or transition]**: **[one key quantitative contrast]**.
+This is a way to combine arcs. Establish the finding, identify the conditions that govern it, then derive the implications. A design is optional. Explain which observation warrants each design requirement and distinguish a proposed realization from an evaluated guarantee. If the finding already answers the question, end there or with its consequence for understanding.
 
-#### Sentence 7: Realistic or held-out evidence
+### 7.3 Multiple findings, one question
 
-> On **[realistic or held-out setting]**, **[result]**, indicating that
-> **[limiting factor or practical implication]**.
+For each finding, trace the local question, new result, evidence, and remaining uncertainty. Let the first result motivate the next when it actually does. For parallel findings, name their common question and explain how their implications fit together. Never turn parallel results into a fictitious causal sequence.
 
-Negative-result form:
+## 8. Derive a narrative when none fits
 
-> We find no resolved gain from **[complex intervention]**, indicating that
-> **[upstream estimation or input quality]**, rather than **[optimization
-> component]**, is the limiting factor.
+Write the reader's starting question and the strongest supported answer. Work backward from the answer to its indispensable evidence and assumptions. Then order those steps so that each answers a question the reader can already understand. Close on the insight gained. A new name is unnecessary.
 
-#### Final sentence: Decision payoff
+Reconsider the choice if it requires inventing an accepted belief, a proxy no one uses, a missing baseline, an unproved mechanism, or a method the paper never contributed. Also reconsider it if removing the headline result barely changes the abstract.
 
-For a generally superior construct:
+## 9. Worked choices
 
-> Calibrating or optimizing with **[new construct]** therefore yields
-> **[practical payoff]** over **[baseline]**.
+These hypothetical sketches illustrate selection. Use the paper's own evidence in any draft.
 
-For a conditional decision framework:
+- **Discovery.** A few large updates account for most deployment cost. If the paper establishes the distribution, lead with 3.2. The logging tool explains how we know.
+- **Explanation.** If the paper instead isolates why those updates grow, lead with 4.1. Show which evidence distinguishes that mechanism from alternatives.
+- **Design.** If the contribution is a policy that chooses when to deploy under a cost budget, use 5.2 only if an actual proxy leads to the wrong choice. A new way to transfer updates may fit 5.1.
+- **Synthesis.** A comparison across studies may reveal that reported costs use incompatible denominators. Use 6.3 for the map of practices or 6.2 for a corrected estimate of a specific prior result.
 
-> These results support **[simple/default policy]** when **[condition]**, while
-> **[more complex intervention]** is warranted when **[boundary condition]**.
+After selection, consult the matching section of [optional English templates and worked examples](narrative/templates.md) only if useful. Template detail, example counts, and sentence order are not selection criteria.
 
-### 2.5 Full fill-in-the-blank template
+## 10. Carry the argument across sections
 
-> **[Desired outcome]** in **[system]** depends on **[governing mechanism]**, so
-> **[decision]** must be made under **[budget or risk constraint]**. Conventional
-> **[practice]** relies on **[proxy]**, which captures **[proxy target]** rather
-> than **[true decision target]**. We challenge this practice, showing that
-> **[mismatch mechanism]** can cause **[specific decision failure]**, while
-> characterizing when the proxy remains reliable. To address this mismatch, we
-> introduce **[new construct]**, which **[operational explanation of its
-> alignment with the target]**. Analytically, **[construct]**
-> **[determines/decomposes/bounds]** **[target]**, yielding **[exact condition or
-> decision boundary]**. Across **[controlled experiments]**, **[key mechanism
-> result and contrast]**. On **[realistic or held-out setting]**, **[practical
-> result]**, indicating that **[limiting factor or operational implication]**.
-> Thus, **[default decision]** is appropriate when **[condition]**, whereas
-> **[alternative decision]** is warranted when **[boundary condition]**.
+| Location | Preserve | Avoid |
+| --- | --- | --- |
+| Title | The core question, finding, or genuinely central design | Promoting an incidental tool because it has a name |
+| Abstract | Stakes, answer, decisive support and meaning | Treating all experiments as equally important |
+| Introduction | Why this question arises, what remains unresolved, how contributions depend on one another | Restating the abstract at greater length |
+| Technical sections | Intuition before formalization where needed, assumptions and the consequence of a result | Letting the proof or component list end the explanation |
+| Evaluation | Which claim each comparison tests and what else could explain the outcome | Inferring a mechanism from a headline score |
+| Discussion and conclusion | The author's answer and the scope the evidence warrants | Adding a compulsory method, decision rule or future-work list |
 
----
+Follow P9 in [prose.md](prose.md). Keep the same hierarchy across sections while varying pace. An abstract may spend a clause on an implication that deserves a full section in the body.
 
-## 3. Problem--Mechanism--Method Arc
+## 11. Information density and emphasis
 
-### 3.1 When to use it
+### One organizing question
 
-Use the **Problem--Mechanism--Method** arc when the paper proposes a new
-algorithm, architecture, objective, training procedure, or optimization method.
-
-The central question is:
-
-> What bottleneck limits existing methods, why does it arise, and what design
-> directly removes it?
-
-### 3.2 Three macro stages
-
-#### Problem
-
-State the desired capability and the concrete bottleneck.
-
-#### Mechanism
-
-Explain why the bottleneck arises. Common mechanisms include:
-
-- objective mismatch;
-- granularity mismatch;
-- information bottleneck;
-- computational bottleneck;
-- assumption mismatch;
-- representation bottleneck;
-- optimization bottleneck.
-
-#### Method
-
-Introduce a design whose core operation directly addresses that mechanism.
-
-### 3.3 Expanded narrative
-
-```text
-Operational problem
-    -> Existing bottleneck
-    -> Why the bottleneck occurs
-    -> Design requirement
-    -> Proposed method and mechanism
-    -> Theoretical or structural justification
-    -> Empirical improvement
-    -> Scope and practical implication
-```
-
-### 3.4 Sentence-level template
-
-#### Sentence 1: Task and constraint
-
-> **[Task]** requires **[desired capability]** under **[practical constraint]**.
-
-#### Sentence 2: Existing bottleneck
-
-> Existing methods typically **[current approach]**, but their effectiveness is
-> limited by **[specific bottleneck]**.
-
-#### Sentence 3: Underlying mechanism
-
-> This limitation arises because **[mechanism]**, causing **[concrete failure]**.
-
-#### Sentence 4: Proposed method
-
-> To address it, we introduce **[Method X]**, which replaces or augments
-> **[old mechanism]** with **[core new mechanism]**.
-
-Useful contrast:
-
-> Instead of **[old operation]**, Method X **[new operation]**, allowing it to
-> **[desired effect]**.
-
-#### Sentence 5: Why it works
-
-Theoretical form:
-
-> We show that **[method property]** guarantees, bounds, or preserves
-> **[desired property]** under **[conditions]**.
-
-Mechanistic form:
-
-> By **[mechanism]**, the method prevents, reduces, or enables **[specific
-> effect]**.
-
-Structural form:
-
-> The design separates **[two previously entangled components]**, enabling
-> **[capability]** without **[cost or failure]**.
-
-#### Sentences 6--7: Evidence
-
-> Across **[benchmarks/settings]**, Method X improves **[primary metric]** by
-> **[result]** over **[strong baselines]**, while reducing **[identified
-> cost/failure]** by **[result]**.
-
-> Ablations or controlled analyses confirm that **[core component]**, rather
-> than **[incidental factor]**, accounts for the gain.
-
-#### Final sentence: Scope and payoff
-
-Generally useful method:
-
-> These results make **[previously difficult capability]** practical under
-> **[constraint]**.
-
-Conditional method:
-
-> Method X is most beneficial when **[condition]**, while the simpler baseline
-> remains preferable when **[condition]**.
-
-Method with a tradeoff:
-
-> The method improves **[benefit]** at the cost of **[computation, memory, or
-> data]**, making it suitable for **[target use case]**.
-
-### 3.5 Full fill-in-the-blank template
-
-> **[Task]** requires **[desired capability]** under **[practical constraint]**.
-> Existing methods typically **[current approach]**, but they are limited by
-> **[specific bottleneck]**. This limitation arises because **[underlying
-> mechanism or mismatch]**, causing **[concrete failure]**. To address it, we
-> introduce **[Method X]**, which replaces or augments **[old mechanism]** with
-> **[core new mechanism]**. By **[technical explanation]**, Method X
-> **[desired property or theoretical guarantee]** while **[avoiding cost or
-> failure]**. Across **[benchmarks/settings]**, it improves **[primary outcome]**
-> by **[result]** over **[baselines]** and reduces **[bottleneck-related metric]**
-> by **[result]**. Further **[ablation/analysis]** confirms that **[claimed
-> mechanism]** drives the improvement. These results establish **[practical
-> implication]**, particularly when **[applicable regime]**.
-
----
-
-## 4. Choosing Between DPA and PMM
-
-| Question | Decision--Proxy--Alignment | Problem--Mechanism--Method |
-|---|---|---|
-| Central issue | Is the current decision based on the wrong proxy? | What bottleneck limits the current method? |
-| Typical contribution | Metric, criterion, diagnostic, framework, calibration rule | Algorithm, architecture, objective, optimizer |
-| Role of theory | Establish alignment or characterize a decision boundary | Explain or guarantee why the method works |
-| Experimental focus | Regimes, reversals, failure boundaries, calibration | Performance, mechanism, ablation, cost |
-| Typical conclusion | When should each policy be used? | What does the method improve, and where? |
-
-The two arcs can be combined when a paper both diagnoses a proxy mismatch and
-introduces a new method:
-
-```text
-Decision target
-    -> Existing proxy
-    -> Mismatch mechanism
-    -> New method
-    -> Restored alignment
-    -> Decision payoff
-```
-
-The combined structure should still have one primary narrative. Avoid presenting
-the metric, theorem, diagnostic, algorithm, and benchmark results as unrelated
-contributions of equal weight.
-
-If the paper's contribution is not a constructed metric or method, neither arc
-may fit. Do not force it; see Sections 5 and 6.
-
----
-
-## 5. Beyond DPA and PMM: Other Narrative Arcs
-
-DPA and PMM share a hidden premise: the contribution is a **constructed
-artifact** (a metric or a method) that repairs a diagnosed problem. Many papers
-contribute something else: a fact, an explanation, a bound, a critique, a lens,
-an instrument, or a map. Forcing such a paper into DPA or PMM typically produces
-"we propose X" where X is not the real contribution.
-
-The arcs below are further instances of the general loop in Section 1. They
-are common, not exhaustive.
-
-### 5.1 Slot mapping at a glance
-
-| Arc | Operational goal | Diagnosed limitation | Contribution | Justification | Evidence | Implication |
-|---|---|---|---|---|---|---|
-| DPA | Decision under a constraint | Proxy misaligned with target | Target-aligned construct | Alignment theorem or decision boundary | Regimes; held-out result | Calibrated decision rule |
-| PMM | Capability under a constraint | Bottleneck and its mechanism | Method | Why the design removes the mechanism | Gains; ablation | Where the method is practical |
-| Assumption--Violation--Consequence | Security property a system promises | Hidden or unstated trust assumption | Attack | Root cause: why the assumption fails | Real exploit; cost; impact | Mitigation; design lesson |
-| Belief--Measurement--Revision | Practice guided by a belief | Belief never tested at scale | Measurement and finding | Methodology validity | Headline numbers | Revised practice |
-| Puzzle--Hypothesis--Explanation | Understanding a phenomenon | Existing accounts fail to explain it | Mechanism | Controlled interventions isolating it | Verified new prediction | How to exploit or avoid it |
-| Question--Barrier--Characterization | Desired combination of properties | Unknown whether achievable | Bound or impossibility | Proof; tightness | Constructions at the bound; gap of existing schemes | Where designs should aim |
-| Tension--Insight--Realization | Requirements in tension | Prior systems sacrifice one side | Insight and system design | Why the insight dissolves the tension | End-to-end evaluation | Deployability |
-| Fragmentation--Lens--Unification | Understanding a family of methods | Ad hoc, disconnected treatments | Unifying lens | Formal equivalence | New results that fall out | Guidance for future design |
-| Claim--Blindspot--Instrument | Measuring progress on a capability | Evaluation cannot separate real from apparent progress | Benchmark or dataset | Instrument validity | Hidden differences revealed | How to evaluate |
-| Claim--Re-examination--Correction | A claim that guides practice | Flaw or confound in the original evidence | Re-examination | Controlled design | Effect vanishes or reverses | Corrected conclusion |
-| Landscape--Taxonomy--Gaps | Navigating a fragmented field | No shared structure | Systematization | Classification criteria | Gaps and shared hidden assumptions | Research agenda |
-
-### 5.2 Assumption--Violation--Consequence (attack or vulnerability)
-
-**Use when** the contribution is showing that a system does not provide a
-property it is believed to provide.
-
-```text
-Security property
-    -> Trust assumption it rests on
-    -> Adversary capability that breaks the assumption
-    -> Concrete attack
-    -> Measured impact and cost
-    -> Root cause and mitigation
-```
-
-**Template.**
-
-> **[System]** is designed to guarantee **[security property]**, which rests on
-> the assumption that **[trust assumption]**. We show that this assumption fails
-> when **[adversary capability or condition]**. We present **[attack]**, which
-> **[core attack operation]** to **[violate the property]**. The attack requires
-> only **[low cost or weak capability]** and **[affects scope: deployments,
-> users, value at risk]**. We demonstrate it on **[real or realistic target]**,
-> achieving **[success rate or impact]**. The root cause is **[design-level
-> cause]**; we propose **[mitigation]**, which **[restores the property]** at
-> **[overhead]**.
-
-**Key point.** The headline is the broken assumption and its consequence. The
-defense is the landing point of the root-cause analysis, not the opening
-contribution. Writing an attack paper as PMM ("we propose a defense") buries
-the actual finding.
-
-### 5.3 Belief--Measurement--Revision (empirical or measurement study)
-
-**Use when** the contribution is a fact about the world established by data.
-
-```text
-Practice guided by a belief
-    -> Belief untested or tested only in narrow settings
-    -> Measurement design
-    -> Finding that contradicts or refines the belief
-    -> Implication for practice
-```
-
-**Template.**
-
-> **[Design or policy decisions]** in **[domain]** commonly assume that
-> **[belief]**. This assumption has not been tested **[at scale / in realistic
-> settings / over time]**. We conduct **[measurement: scale, duration, data
-> source]**. We find that **[headline finding]**, contrary to **[belief]**:
-> **[one quantitative contrast]**. We further show that **[secondary finding
-> that explains or localizes the first]**. These results suggest that **[revised
-> practice]**.
-
-**Key point.** The methodology is the justification slot, not the contribution.
-Spend words on what was found, and only enough on method to establish
-validity.
-
-### 5.4 Puzzle--Hypothesis--Explanation (explanatory or mechanistic study)
-
-**Use when** the contribution is an explanation of an observed phenomenon.
-
-```text
-Observed phenomenon
-    -> Why existing accounts are insufficient
-    -> Competing hypotheses
-    -> Identified mechanism
-    -> Interventions isolating the mechanism
-    -> New prediction confirmed
-```
-
-**Template.**
-
-> **[Phenomenon]** is widely observed in **[setting]**, yet **[existing
-> explanations]** cannot account for **[specific aspect]**. We show that
-> **[mechanism]** is responsible. Controlled interventions that **[manipulate
-> the mechanism]** **[produce or eliminate]** the phenomenon, whereas
-> **[competing explanation]** does not. The mechanism further predicts
-> **[new, non-obvious consequence]**, which we confirm in **[setting]**. This
-> account implies that **[how to exploit, avoid, or design around it]**.
-
-**Key point.** The strongest evidence is a confirmed prediction that the
-explanation made in advance, not merely a fit to the original observation.
-
-### 5.5 Question--Barrier--Characterization (theoretical limit)
-
-**Use when** the contribution is a bound, impossibility result, or exact
-characterization of what is achievable.
-
-```text
-Desired combination of properties
-    -> Unknown whether achievable
-    -> Impossibility or lower bound
-    -> Exact characterization of the achievable region
-    -> Matching construction or comparison with existing schemes
-    -> Where designs should aim
-```
-
-**Template.**
-
-> **[Applications]** require **[property A]** together with **[property B]**.
-> Whether both are simultaneously achievable has remained open. We prove that
-> no **[class of schemes]** can achieve **[A]** and **[B]** beyond **[bound]**.
-> We show that the bound is tight by constructing **[scheme]** that attains it.
-> Measured against this bound, **[existing schemes]** **[are optimal / leave a
-> gap of X]**. These results identify **[where future designs should aim or
-> which assumption must be relaxed]**.
-
-**Key point.** A negative theorem is a positive contribution. Phrase it as a
-characterization of the achievable region, not as a failure.
-
-### 5.6 Tension--Insight--Realization (systems)
-
-**Use when** the contribution is a working system whose value comes from
-reconciling requirements that appear to conflict. This differs from PMM:
-the problem is a trade-off between requirements, not a single bottleneck.
-
-```text
-Requirements in tension
-    -> Prior systems sacrifice one side
-    -> Key insight that dissolves the tension
-    -> Design and implementation
-    -> End-to-end evaluation
-    -> Deployment implication
-```
-
-**Template.**
-
-> **[Application]** needs both **[requirement A]** and **[requirement B]**, but
-> existing systems **[achieve A at the cost of B, or vice versa]**. Our key
-> insight is that **[observation that makes the trade-off unnecessary]**. Based
-> on this insight, we build **[system]**, which **[core design]**. On **[workload
-> or deployment]**, it achieves **[A-metric]** comparable to **[A-optimized
-> baseline]** while improving **[B-metric]** by **[result]**. **[System]** is
-> **[deployed / open-sourced / compatible with existing infrastructure]**.
-
-**Key point.** Name the insight in one sentence. A list of engineering
-components without a single insight reads as an implementation report.
-
-### 5.7 Fragmentation--Lens--Unification (unifying view)
-
-**Use when** the contribution is a perspective under which several known
-methods become instances of one structure.
-
-```text
-Family of seemingly unrelated methods
-    -> Ad hoc treatments; no shared explanation
-    -> Unifying lens
-    -> Formal equivalences
-    -> New results that fall out of the lens
-    -> Guidance for future design
-```
-
-**Template.**
-
-> **[Methods A, B, C]** are developed separately for **[problem]**, each with
-> its own **[justification or analysis]**. We show that they are all instances
-> of **[unifying structure]**, differing only in **[parameter or choice]**.
-> This view explains **[previously unexplained observation]** and yields
-> **[new method, bound, or variant]** as a direct consequence, which **[result]**.
-> The lens suggests that **[design guidance]**.
-
-**Key point.** A unification earns its place through what it newly predicts or
-produces. Without the "new results that fall out" slot, it reads as
-re-labeling.
-
-### 5.8 Claim--Blindspot--Instrument (benchmark or dataset)
-
-**Use when** the contribution is an evaluation instrument.
-
-```text
-Claimed progress on a capability
-    -> Existing evaluation cannot separate real from apparent progress
-    -> New instrument
-    -> Validity of the instrument
-    -> Hidden differences revealed
-    -> How evaluation should change
-```
-
-**Template.**
-
-> Progress on **[capability]** is measured by **[existing benchmarks]**, which
-> **[saturate / leak / test only X]**, so **[real and apparent progress cannot be
-> separated]**. We introduce **[benchmark]**, which **[design property that
-> closes the blind spot]**. **[Validation: human agreement, contamination
-> control, construct validity]**. Evaluating **[N systems]**, we find that
-> **[headline finding hidden by prior evaluation]**. We recommend **[evaluation
-> practice]**.
-
-**Key point.** The benchmark is the means; the finding it reveals is the
-headline. An abstract that only describes the dataset's size and composition
-has no diagnosed gap.
-
-### 5.9 Claim--Re-examination--Correction (reproduction or negative result)
-
-**Use when** the contribution is showing that an accepted conclusion does not
-hold, or holds only under narrower conditions.
-
-```text
-Accepted claim guiding practice
-    -> Flaw or confound in the original evidence
-    -> Controlled re-examination
-    -> Effect vanishes, shrinks, or reverses
-    -> Corrected conclusion
-```
-
-**Template.**
-
-> **[Claim]** has motivated **[practice or follow-up work]**. We identify
-> **[confound or methodological flaw]** in the evidence supporting it. Under
-> **[controlled protocol]** that removes this confound, **[effect]**
-> **[vanishes / shrinks from X to Y / reverses]** across **[settings]**. The
-> original gain is instead explained by **[actual cause]**. Practitioners
-> should therefore **[corrected practice]**.
-
-**Key point.** End with the corrected conclusion, not with the refutation.
-The reader needs to know what is true, not only what is false.
-
-### 5.10 Landscape--Taxonomy--Gaps (systematization or survey)
-
-**Use when** the contribution is a structured map of a field.
-
-```text
-Fragmented field
-    -> No shared structure for comparing approaches
-    -> Systematization criteria
-    -> Taxonomy
-    -> Gaps and shared hidden assumptions
-    -> Research agenda
-```
-
-**Template.**
-
-> Work on **[topic]** spans **[communities]** with **[incompatible terminology
-> or threat models]**, making approaches difficult to compare. We systematize
-> **[N works]** along **[dimensions]**. This reveals that **[shared hidden
-> assumption]** and that **[region of design space]** remains unexplored. We
-> identify **[open problems]** and propose **[research agenda]**.
-
-**Key point.** A taxonomy is justified by what it reveals. The strongest SoK
-abstracts lead with a non-obvious finding exposed by the systematization.
-
-### 5.11 Hybrid arcs
-
-Real papers often chain two arcs. Choose one as the spine and let the other
-supply a later slot:
-
-| Spine | Supporting arc | Shape |
-|---|---|---|
-| Assumption--Violation--Consequence | PMM | Attack -> root cause -> defense derived from the root cause |
-| Puzzle--Hypothesis--Explanation | PMM | Phenomenon -> mechanism -> method that exploits the mechanism |
-| Belief--Measurement--Revision | DPA | Measurement reveals that a practical proxy is misaligned -> aligned construct |
-| Question--Barrier--Characterization | Tension--Insight--Realization | Bound -> system that attains it in practice |
-| Claim--Blindspot--Instrument | Belief--Measurement--Revision | Benchmark -> finding that revises belief about progress |
-
-The spine determines the first and last sentences. The supporting arc should
-occupy at most two sentences in the middle.
-
----
-
-## 6. Deriving an Arc When None Fits
-
-The arcs above are recurring patterns, not a closed list. When a paper does not
-fit any of them comfortably, derive its arc directly from the general loop.
-
-### 6.1 Procedure
-
-1. **Name the contribution type in one noun.** What does the reader take away:
-   a tool, a fact, an explanation, a bound, a critique, a system, a lens, an
-   instrument, a correction, a map, or something else?
-2. **Locate the gap.** Where do expectation and reality diverge: in a decision,
-   a capability, an assumption, a belief, an explanation, a limit of
-   possibility, an evaluation, prior evidence, or an overview of the field?
-3. **Fill the six slots in the vocabulary of that gap.** Each slot should use
-   words native to the contribution type, not words borrowed from DPA or PMM.
-4. **Check closure.** The final sentence must answer the first.
-5. **Name the arc only if it recurs.** A one-off arc does not need a name.
-
-### 6.2 Signs that a paper is being forced into the wrong arc
-
-- "We propose" introduces something the paper does not actually propose, such
-  as a measurement methodology presented as a method.
-- A "proxy" is invented that no practitioner actually uses, only so that DPA
-  has something to criticize.
-- A "bottleneck" is named for a paper whose real finding is a broken
-  assumption, an unexplained phenomenon, or an impossibility.
-- An ablation-style evidence sentence is written for a paper with nothing to
-  ablate.
-- One slot can be filled only with vague filler, such as "and improves
-  efficiency".
-- The most interesting result of the paper appears in the middle of the
-  abstract, or not at all, because the arc has no slot for it.
-
-When these signs appear, return to Step 1 of Section 6.1 rather than rephrasing
-sentences within the current arc.
-
----
-
-## 7. Worked Mappings: Two DPA Papers
-
-Both examples are DPA papers from different fields. Read them for the shared
-pattern rather than the domain details: in each, the field's standard
-statistic (node-level delay; singleton value) is a proxy for a target that
-actually governs the decision (uninformed mining power; post-update batch
-utility); the paper names the mismatch, builds a construct aligned with the
-target, proves how the construct relates to the target, and ends with a
-decision rule rather than a claim of universal superiority.
-
-### 7.1 Safe-rate calibration in blockchain networks
-
-#### Decision
-
-Calibrate a safe block rate under a race-risk budget.
-
-#### Proxy
-
-Conventional rules use mean delay or node-reach-time quantiles. These statistics
-measure propagation to ordinary nodes, whereas races are governed by the mining
-power that remains uninformed.
-
-#### Failure
-
-Under heterogeneous mining-power placement, node-level delay statistics can
-miscalibrate the block rate and even reverse the safety ranking of two overlays.
-
-#### Alignment
-
-Mining-power-weighted propagation exposure integrates uninformed mining power
-over time and therefore directly represents competing-block risk.
-
-#### Theory
-
-Exposure determines exact no-race probability under deterministic propagation;
-under random propagation, the probability is the Laplace functional of realized
-exposure and depends on its full distribution.
-
-#### Evidence and payoff
-
-Exposure predicts race and stale rates more accurately and yields higher safe
-throughput when used for risk-budget calibration.
-
-Condensed arc:
-
-```text
-safe-rate calibration
-    -> node-level delay proxy
-    -> mining-power mismatch
-    -> propagation exposure
-    -> exact race-risk relationship
-    -> higher safe throughput
-```
-
-### 7.2 Batch selection in active preference learning
-
-#### Decision
-
-Select a useful batch of preference comparisons under a limited annotation
-budget.
-
-#### Proxy
-
-Pointwise acquisition ranks candidates by singleton value and implicitly uses
-that value as a proxy for post-update batch utility.
-
-#### Failure
-
-All acquired labels act through a shared update. Redundancy, cancellation, and
-nonlinear evaluation can therefore make an accurate singleton ranking select a
-poor batch.
-
-#### Alignment
-
-The joint-batch actionability framework separates candidate ranking from
-post-update set-level evaluation.
-
-#### Theory
-
-Joint utility decomposes into average singleton value and a set-dependent Jensen
-rebate. The decomposition yields a ranking-preservation criterion and motivates
-a pre-acquisition cancellation diagnostic.
-
-#### Evidence and decision rule
-
-Controlled experiments reveal additive-, intermediate-, and
-interaction-dominated regimes. BERT-based experiments further show that
-estimated-\(q\) precision can be the limiting gate. Pointwise ranking is a sound
-default under low cancellation and precise inputs; joint optimization is best
-reserved for high-cancellation regimes.
-
-Condensed arc:
-
-```text
-useful batch selection
-    -> singleton-value proxy
-    -> pointwise-to-set mismatch
-    -> joint-batch actionability
-    -> decomposition and diagnostic
-    -> conditional policy rule
-```
-
----
-
-## 8. Condensed Mappings for Other Arcs
-
-The cases below are illustrative sketches, not real papers. Each shows how the
-six slots of Section 1 are filled when the contribution is not a constructed
-metric or method, and what differs from DPA.
-
-### 8.1 An attack paper (Assumption--Violation--Consequence)
-
-```text
-"only the owner can trigger a password reset"
-    -> assumption: the reset link is bound to the requesting session
-    -> violation: the link is bound only to the e-mail address
-    -> attack: an attacker-triggered reset races the owner's session
-    -> measured on N deployed services, k vulnerable
-    -> root cause and a session-binding fix
-```
-
-What differs: the headline is the broken assumption; the defense is the
-landing point, not the opening.
-
-### 8.2 A measurement paper (Belief--Measurement--Revision)
-
-```text
-"most model updates are small, so incremental deployment is cheap"
-    -> belief never measured on production traffic
-    -> measurement: 12 months of update logs from M services
-    -> finding: a few rare updates dominate total cost
-    -> implication: plan capacity for the tail, not the median
-```
-
-What differs: the method is the justification slot; the finding is the
-contribution, and the closing sentence revises a practice.
-
-### 8.3 A systematization (Landscape--Taxonomy--Gaps)
-
-```text
-"systems in area X are hard to compare"
-    -> each community uses its own threat model and terminology
-    -> systematization of N systems along explicit criteria
-    -> finding: most systems rely on a trusted setup that none of
-       their evaluations tests
-    -> research agenda targeting that gap
-```
-
-What differs: the taxonomy is justified by the non-obvious finding it
-exposes, which should lead the abstract.
-
----
-
-## 9. Information-Density Rules
-
-### Keep one central mismatch or bottleneck
-
-Every theorem, diagnostic, module, and experiment should either:
-
-- explain the central problem;
-- repair it;
-- validate the repair; or
-- delimit its scope.
-
-If a contribution does none of these, it probably does not belong in the
-abstract.
+Keep the evidence needed to establish the answer. A pair of findings that resolves one question can deserve equal emphasis. In an abstract, use a small number of discriminating contrasts where appropriate. In the body, preserve the explanation of how and why those contrasts matter. For a theoretical result, stating the assumptions and boundary may be more informative than a benchmark number.
 
 ### Define concepts operationally before naming them
 
@@ -896,40 +188,6 @@ The same pattern in a systems paper:
 
 Avoid expecting a broad reader to understand a newly coined or subfield-specific
 term before seeing what it does.
-
-### Use one main theoretical chain
-
-Prefer:
-
-```text
-decomposition -> criterion -> diagnostic
-```
-
-Avoid listing several representations, lemmas, certificates, and corollaries as
-parallel contributions in the abstract.
-
-### Use numbers to create contrasts
-
-Good quantitative evidence usually consists of:
-
-- one mechanism contrast;
-- one realistic or held-out result;
-- optionally one practical payoff.
-
-Numbers should make the argument memorable, not reproduce a results table.
-
-### End with a decision
-
-The last sentence should answer the first:
-
-- What should be calibrated differently?
-- When is the simple method sufficient?
-- When is the complex method warranted?
-- What new capability is now practical?
-
----
-
-## 10. Emphasis and Notation
 
 ### Italic emphasis
 
@@ -956,11 +214,25 @@ Define the variable formally in the method:
 Notation that is conventional but not universal must still be defined on first
 use.
 
----
+## 12. Common failure modes
 
-## 11. Common Failure Modes
+### Letting a research tool take credit for the finding
 
-### Starting with literature instead of the decision
+Weak when the evidence concerns a distribution:
+
+> We present a logging framework for measuring update traffic.
+
+Stronger when the study supports the observation:
+
+> Across the services we studied, a small fraction of updates accounted for most of the transfer cost.
+
+If the new contribution is a validated logging technique, the first sentence may be appropriate. Choose by the claim the evidence supports.
+
+### Overstating the reach of a theorem
+
+A proof that every feasible system incurs at least a given cost establishes a lower bound. Without a matching result, do not call it the minimum achievable cost.
+
+### Opening with a literature list before establishing the question
 
 Weak:
 
@@ -1032,7 +304,7 @@ Stronger:
 > with **[weak capability]** can break this assumption and **[concrete
 > consequence]**.
 
-Choose the arc from the contribution type and the gap (Section 6.1), not from
+Choose the arc from the contribution type and the gap (Section 2.4), not from
 the arcs most recently used.
 
 ### Forcing a universal-superiority conclusion
@@ -1046,50 +318,34 @@ Do not force the paper into:
 
 > Our method consistently outperforms all alternatives.
 
----
+## 13. Narrative checklist
 
-## 12. Final Abstract Checklist
+### Shared checks
 
-Before writing, decide:
+1. What question will the reader recognize, and what is the paper's answer?
+2. What is new here? If there is a method, is it the contribution, a research instrument, a consequence, or more than one of these?
+3. Does each central claim have the right kind of support under the stated assumptions? Is the scope of each negative result clear?
+4. Can the reader follow the connection between findings, evidence, and implications without inventing an intermediate step?
+5. Do the title, abstract, contributions and conclusion agree on what matters most? Does the ending resolve the opening question?
+6. For the abstract, can a reader outside the subfield understand the terms, the origin of named objects, and the main contrast? Check against Section 14, especially T5 and T6.
 
-0. What kind of contribution is this, and where is the gap? Which arc follows
-   from these, or must one be derived (Section 6)?
+### Check only the relevant claims
 
-Before finalizing an abstract, verify that a broad reader can answer:
+| If the paper claims … | Ask … |
+| --- | --- |
+| A failure or a new empirical regularity | What was observed, under what conditions, and what can be generalized? |
+| A mechanism | Which plausible accounts does the evidence distinguish? |
+| A theoretical boundary | Is this a necessary condition, a sufficient one, a tight result, or an open gap? |
+| A design improvement | Which comparison supports the improvement and what trade-off remains? |
+| A decision criterion or instrument | What decision or distinction changes, and what validates the target? |
+| A synthesis or correction | Which prior claims or studies are covered, and what now follows? |
+| Findings leading to a design | What justifies each design choice? Which guarantees follow and which remain proposals? |
 
-1. What real decision, capability, or outcome matters?
-2. What do existing methods currently use or assume?
-3. What exact bottleneck or mismatch causes failure?
-4. What does the paper introduce?
-5. How does the contribution directly address the diagnosed problem?
-6. What is the main theoretical or mechanistic reason it works?
-7. What is the most important controlled result?
-8. What is the most important realistic or held-out result?
-9. What is the practical decision rule or payoff?
-10. Under what conditions should the claim not be generalized?
-11. Can a reader outside the subfield understand every term in the first four
-    sentences, and can they tell, at each name's first mention, whether it is
-    proposed here, existing, or taken from a cited work (Section 13, T1--T3)?
-12. Does every claim in the abstract have an anchor in the body, and does each
-    key object keep one canonical name (or one declared short form), with no
-    undeclared aliases (Section 13, T5--T6)?
+Treat these as review questions. Do not append answers that the manuscript does not support or impose a single sentence pattern on the abstract.
 
-A strong abstract should permit a one-sentence summary of its central contrast:
+## 14. Term scaffolding and consistency
 
-> Existing approaches optimize or measure **A**, but the decision is governed by
-> **B**; we introduce **C** to align the two and show when that alignment changes
-> the decision.
-
-That sentence is the DPA form. The general form, valid for every arc, is:
-
-> Readers expect or assume **A**, but **B** holds; we **[build / show / prove /
-> measure / explain]** **C**, which changes what they should do about **D**.
-
----
-
-## 13. Term Scaffolding and Consistency
-
-Section 9 states the principle "define concepts operationally before naming
+Section 11 states the principle "define concepts operationally before naming
 them". This section turns it into a procedure. It applies to the abstract
 first, and then to the first page of the introduction, the contribution list,
 and the conclusion. Rule numbers (T1--T7) are used in revision reports.
@@ -1116,7 +372,7 @@ Typical sources of unexplained terms:
 - internal names of components or checks introduced only in the method section;
 - a demonstrative that points to something never stated ("We study **this**
   gap" when no gap has been named);
-- symbols and subscripts (see Section 10).
+- symbols and subscripts (see Section 11).
 
 ### T2. Three tiers of treatment
 
@@ -1157,28 +413,27 @@ Stronger:
 
 Rules:
 
-- For anything this paper contributes, use a verb that claims it on first
-  mention ("we propose", "we introduce", "we present"), and say what type of
-  thing it is and what it is for.
+- Match the verb to the contribution. Claim a finding with "we find",
+  an explanation with "we show how", and a proved result with "we prove".
+  Introduce a new instrument or design explicitly and state its purpose.
 - For anything this paper does not contribute, attach a citation on first
   mention, or state explicitly that it is existing or standard.
 - Apply the rule separately to the abstract and to the introduction. The
   introduction is often written independently and repeats the weak form.
-- Expand every acronym in a name on its first use.
+- Expand unfamiliar acronyms at first use. Follow R3 in [reference.md](reference.md) for standard abbreviations.
 
-### T4. Anchor the problem with one concrete instance
+### T4. Make the question concrete
 
-The opening problem statement should include one concrete instance taken from
-the paper's own data or analysis, chosen to make the diagnosed limitation
-visible at once:
+When the gap is hard to see, make it concrete using an instance from
+the paper's data, assumptions, or analysis. Possible anchors include
 
 - a pair of cases that the existing approach cannot tell apart;
 - a single number that shows the failure (e.g., the same resolved set yielding
   three different rates under three denominators);
 - a baseline outcome that makes the cost of the failure concrete.
 
-Use an instance from the paper, never an invented illustration. If the paper
-has none, flag this as a gap rather than inventing one.
+For theory, the precise question or a pair of incompatible requirements
+may suffice. Do not invent an example or demand an experiment.
 
 ### T5. One object, one canonical name: no undeclared aliases
 
@@ -1224,12 +479,12 @@ thing.
    compress Tier-B terms.
 3. Check that every name's first mention in the abstract and in the
    introduction states its origin (T3).
-4. Confirm one concrete instance in the opening (T4).
+4. Check whether the opening needs a concrete anchor (T4).
 5. Search the whole paper for each key name, list all its undeclared aliases,
    and reduce them to the canonical name (T5).
 6. For each sentence of the abstract, write down its body anchor (T6).
 
 Acceptance test: give the first four or five sentences of the abstract to a
 reader outside the subfield. They should be able to restate, in their own
-words, what the problem is, why existing approaches fail, and what each key
+words, what the question is, why the answer matters, and what each key
 term means.

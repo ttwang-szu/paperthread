@@ -24,7 +24,7 @@
 > 弱：Our agent has a memory module. The history buffer records each step, and the planner reads the context store.
 > 强：Our agent has a memory module that records each step. The planner reads the memory module.
 
-摘要和引言的术语审计流程见 `narrative.md` 第 13 节（T1–T7），其中 T5 是本条在摘要上的展开。
+摘要和引言的术语审计流程见 `narrative.md` 第 14 节（T1–T7），其中 T5 是本条在摘要上的展开。
 
 ## R2. 一个名字，一个对象
 

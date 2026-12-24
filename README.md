@@ -4,6 +4,12 @@
 
 **论证紧凑，叙述舒展。** 同一对象保持同一称呼，让读者一眼看懂每个术语、符号和代词指什么。同时保留研究动机、必要的解释和作者的表达习惯。
 
+## 先判断论文的主线
+
+如果拿掉新方法，论文还剩下什么独立的科学贡献？一套方法可能是主要成果，也可能是取得发现的手段，或是发现之后推导出的设计。三种角色会导向不同的标题、摘要和贡献陈述。
+
+**[阅读《论文的叙事主线怎么选？》](narrative/README.md)** · [四类贡献和 11 条叙事弧](narrative/README.md#map) · [分片推理案例](narrative/README.md#case) · [英文写作模板](narrative/templates.md)
+
 ## 一个改稿例子
 
 假设一个命题的证明很简单，真正值得讨论的是两个容易被忽略的推论。作者在证明后写道
@@ -90,7 +96,7 @@ python scripts/find_short_last_lines.py main.pdf --max-words 2 --max-ratio 0.3
 | --- | --- |
 | [SKILL.md](SKILL.md) | 查看调用方式、模式选择和整体工作流程 |
 | [prose.md](prose.md) | 判断如何推进论证、保留作者语气和调整叙述节奏 |
-| [narrative.md](narrative.md) | 从研究问题组织摘要和全文主线 |
+| [narrative.md](narrative.md) | 供 AI 判断核心贡献、选择叙事弧并核对全文主线 |
 | [emphasis.md](emphasis.md) | 权衡主要贡献、证据和局限的位置 |
 | [reference.md](reference.md) | 核对术语、缩写、代词和跨章节指代 |
 | [sentence.md](sentence.md) | 检查英文句式、用词与搭配 |
