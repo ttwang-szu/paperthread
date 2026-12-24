@@ -461,9 +461,10 @@ canonical name, define it once, and use it unchanged.
 
 ### T6. Every claim in the abstract has an anchor in the body
 
-Each number, comparison, and qualitative claim in the abstract must point to a
-specific place in the body (section, table, or figure) that states the same
-thing.
+For each number, comparison, and qualitative claim in the abstract, locate
+the section, table, or figure in the body that supports it. Record that
+location in the review notes. This check does not require adding section
+numbers to the abstract.
 
 - A claim with no anchor is either supported by unreported work, which must
   then be reported, or unsupported, in which case it must be removed.
